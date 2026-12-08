@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>งานบริการ | คณะพยาบาลศาสตร์ มหาวิทยาลัยกาฬสินธุ์</title>
+  <style>
+    :root {
+      --primary: #0f5257;
+      --primary-dark: #09383c;
+      --primary-light: #e6f4f3;
+      --accent: #0d9488;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --bg: #f6f9fa;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #dbe4ea;
+      --shadow-sm: 0 2px 8px rgba(15, 82, 87, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 82, 87, 0.10);
+      --shadow-lg: 0 18px 40px rgba(9, 56, 60, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'Sarabun', 'Sukhumvit Set', 'Leelawadee UI', 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1140px, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    /* Top Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      padding: 0.35rem 0;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: none;
+      border-radius: 999px;
+      padding: 0.7rem 1.35rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), color var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-outline:hover,
+    .btn-outline:focus-visible {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background: #d2ecea;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost:focus-visible {
+      background: var(--primary-light);
+      border-color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--primary-dark);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      padding: 0.75rem 0 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mobile-drawer a {
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #09383c 0%, #0f5257 52%, #0d9488 100%);
+      color: #ffffff;
+      padding: clamp(3rem, 6vw, 5.25rem) 0;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+      top: -150px;
+      right: -110px;
+    }
+
+    .hero::after {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, transparent 72%);
+      bottom: -120px;
+      left: -80px;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      margin: 0 0 1.75rem;
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 60ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .hero-cta .btn-primary {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-cta .btn-primary:hover {
+      background: #f0fdfa;
+    }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+      display: grid;
+      gap: 1rem;
+    }
+
+    .hero-panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0;
+    }
+
+    .stat-list {
+      display: grid;
+      gap: 0.85rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+    }
+
+    .stat-dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 0.48rem;
+      border-radius: 50%;
+      background: #fbbf24;
+      flex-shrink: 0;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Sections */
+    .section {
+      padding: clamp(3rem, 5vw, 4.5rem) 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-header h2 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      color: var(--primary-dark);
+      line-height: 1.3;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* 4 Service Cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      opacity: 0.85;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #b7dedb;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .service-card h3 {
+      margin: 0.2rem 0 0.55rem;
+      font-size: 1.22rem;
+      color: var(--primary-dark);
+      line-height: 1.38;
+    }
+
+    .service-card p {
+      margin: 0 0 1rem;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .card-highlights {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .card-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .card-highlights svg {
+      flex-shrink: 0;
+      margin-top: 0.25rem;
+      color: var(--accent);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #eef3f6;
+    }
+
+    .card-actions .btn {
+      flex: 1 1 auto;
+      padding: 0.62rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: linear-gradient(180deg, #eef6f6 0%, #f6f9fa 100%);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .contact-info-list {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .contact-item-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .contact-item-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-item-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .copy-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--accent);
+    }
+
+    .contact-cta-box {
+      background: linear-gradient(145deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-cta-box h3 {
+      margin: 0;
+      font-size: 1.3rem;
+      line-height: 1.35;
+    }
+
+    .contact-cta-box p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .contact-cta-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.35rem;
+    }
+
+    .contact-cta-actions .btn-primary {
+      background: #ffffff;
+      color: var(--primary-dark);
+      width: 100%;
+    }
+
+    .contact-cta-actions .btn-outline {
+      width: 100%;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 1.75rem 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(9, 56, 60, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      width: min(560px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 1.65rem;
+      position: relative;
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: #e2e8f0;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .form-field label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.35rem;
+    }
+
+    .form-actions .btn {
+      flex: 1 1 auto;
+    }
+
+    .form-status {
+      display: none;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #a7dcd7;
+      font-size: 0.92rem;
+    }
+
+    .form-status.show {
+      display: block;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 0.72rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 300;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links,
+      .nav-actions .btn-primary {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-title {
+        font-size: 0.94rem;
+      }
+
+      .brand-sub {
+        font-size: 0.74rem;
+      }
+
+      .hero-cta .btn {
+        width: 100%;
+      }
+
+      .contact-item {
+        flex-wrap: wrap;
+      }
+
+      .copy-btn {
+        margin-left: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ส่วนหัวเว็บไซต์ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#top" class="brand" aria-label="หน้าแรก คณะพยาบาลศาสตร์ มหาวิทยาลัยกาฬสินธุ์">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-4.35-9.33-8.33C1.06 9.93 2.56 6.2 6.13 5.26c2.07-.55 4.24.21 5.87 1.88 1.63-1.67 3.8-2.43 5.87-1.88 3.57.94 5.07 4.67 3.46 7.41C19 16.65 12 21 12 21z"/>
+              <path d="M12 9v6M9 12h6"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">คณะพยาบาลศาสตร์</span>
+            <span class="brand-sub">มหาวิทยาลัยกาฬสินธุ์</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="เมนูหลัก">
+          <a href="#top">หน้าแรก</a>
+          <a href="#services">รายการบริการ</a>
+          <a href="#contact">ช่องทางติดต่อ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-primary" data-open-contact="">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            ติดต่อเรา
+          </button>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileDrawer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#top">หน้าแรก</a>
+        <a href="#services">รายการบริการทั้ง 4 ด้าน</a>
+        <a href="#contact">ช่องทางติดต่อ</a>
+        <button type="button" class="btn btn-primary" data-open-contact="">ติดต่อสอบถามบริการ</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- แบนเนอร์ส่วนหัว -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/>
+            </svg>
+            งานบริการวิชาการและสุขภาพเพื่อสังคม
+          </div>
+          <h1>งานบริการ คณะพยาบาลศาสตร์<br>มหาวิทยาลัยกาฬสินธุ์</h1>
+          <p>
+            มุ่งมั่นถ่ายทอดองค์ความรู้ทางการพยาบาลและวิทยาศาสตร์สุขภาพสู่ชุมชน หน่วยงาน และสถานศึกษา
+            ผ่านบริการวิชาการ การสร้างเสริมสุขภาพ การดูแลสุขภาพเชิงรุก และแหล่งเรียนรู้ฝึกปฏิบัติมาตรฐาน
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary" data-open-contact="">
+              ติดต่อขอรับบริการ
+            </button>
+            <a href="#services" class="btn btn-outline">
+              ดูรายการบริการ 4 ด้าน
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="จุดเด่นงานบริการ">
+          <h2 class="hero-panel-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 16v-4M12 8h.01"/>
+            </svg>
+            ข้อมูลภาพรวมการให้บริการ
+          </h2>
+          <ul class="stat-list">
+            <li class="stat-item">
+              <span class="stat-dot" aria-hidden="true"></span>
+              <div>
+                <strong>ครอบคลุม 4 ด้านหลัก</strong>
+                <span>อบรมวิชาการ สร้างเสริมสุขภาพ ชุมชน และแหล่งเรียนรู้เสมือนจริง</span>
+              </div>
+            </li>
+            <li class="stat-item">
+              <span class="stat-dot" aria-hidden="true"></span>
+              <div>
+                <strong>ทีมคณาจารย์และผู้เชี่ยวชาญ</strong>
+                <span>ออกแบบกิจกรรมและให้คำแนะนำสอดคล้องกับบริบทผู้รับบริการ</span>
+              </div>
+            </li>
+            <li class="stat-item">
+              <span class="stat-dot" aria-hidden="true"></span>
+              <div>
+                <strong>ติดต่อประสานงานสะดวก</strong>
+                <span>รองรับทั้งหน่วยงานภาครัฐ เอกชน สถานศึกษา และประชาชนทั่วไป</span>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ส่วนรายการบริการ 4 อย่างเป็นการ์ด -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">OUR SERVICES</span>
+          <h2>รายการบริการ 4 ด้านของคณะพยาบาลศาสตร์</h2>
+          <p>เลือกดูรายละเอียดบริการแต่ละด้าน หรือกดปุ่มติดต่อเพื่อสอบถามข้อมูลและนัดหมายการให้บริการ</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- การ์ดที่ 1 -->
+          <article class="service-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                  </svg>
+                </div>
+                <span class="card-num">บริการที่ 01</span>
+              </div>
+              <h3>บริการวิชาการและอบรมทางการพยาบาล</h3>
+              <p>จัดโครงการฝึกอบรมเชิงปฏิบัติการและการบรรยายให้ความรู้แก่บุคลากรสุขภาพ หน่วยงาน และประชาชนทั่วไป</p>
+              <ul class="card-highlights">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>อบรมปฐมพยาบาลเบื้องต้นและการช่วยฟื้นคืนชีพ (CPR)</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>พัฒนาทักษะการดูแลผู้สูงอายุและผู้ป่วยระยะพักฟื้น</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>วิทยากรผู้เชี่ยวชาญและประชุมวิชาการร่วมกับหน่วยงาน</span>
+                </li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ghost" data-service-detail="0">ดูรายละเอียด</button>
+              <button type="button" class="btn btn-secondary" data-open-contact="บริการวิชาการและอบรมทางการพยาบาล">ติดต่อสอบถาม</button>
+            </div>
+          </article>
+
+          <!-- การ์ดที่ 2 -->
+          <article class="service-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    <path d="M12 10v5M9.5 12.5h5"/>
+                  </svg>
+                </div>
+                <span class="card-num">บริการที่ 02</span>
+              </div>
+              <h3>ศูนย์สร้างเสริมสุขภาพและให้คำปรึกษา</h3>
+              <p>ให้คำแนะนำด้านการดูแลสุขภาพแบบองค์รวมทั้งร่างกายและจิตใจ เพื่อเสริมสร้างสุขภาวะที่ดีอย่างยั่งยืน</p>
+              <ul class="card-highlights">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>ให้คำปรึกษาการปรับพฤติกรรมสุขภาพและโภชนาการ</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>ดูแลสุขภาพมารดา ทารก วัยรุ่น และผู้สูงอายุ</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>แนะนำการจัดการความเครียดและสุขภาพจิตเบื้องต้น</span>
+                </li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ghost" data-service-detail="1">ดูรายละเอียด</button>
+              <button type="button" class="btn btn-secondary" data-open-contact="ศูนย์สร้างเสริมสุขภาพและให้คำปรึกษา">ติดต่อสอบถาม</button>
+            </div>
+          </article>
+
+          <!-- การ์ดที่ 3 -->
+          <article class="service-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </div>
+                <span class="card-num">บริการที่ 03</span>
+              </div>
+              <h3>บริการคัดกรองและดูแลสุขภาพชุมชน</h3>
+              <p>ออกหน่วยบริการสุขภาพเชิงรุกร่วมกับภาคีเครือข่ายในจังหวัดกาฬสินธุ์ เพื่อเฝ้าระวังและป้องกันโรค</p>
+              <ul class="card-highlights">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>ตรวจคัดกรองความเสี่ยงโรคไม่ติดต่อเรื้อรัง (NCDs)</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>วัดความดันโลหิต ประเมินสุขภาพ และให้สุขศึกษา</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>ประสานงานเยี่ยมบ้านและเครือข่ายสุขภาพในพื้นที่</span>
+                </li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ghost" data-service-detail="2">ดูรายละเอียด</button>
+              <button type="button" class="btn btn-secondary" data-open-contact="บริการคัดกรองและดูแลสุขภาพชุมชน">ติดต่อสอบถาม</button>
+            </div>
+          </article>
+
+          <!-- การ์ดที่ 4 -->
+          <article class="service-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                    <path d="M9 10h6M12 7v6"/>
+                  </svg>
+                </div>
+                <span class="card-num">บริการที่ 04</span>
+              </div>
+              <h3>บริการแหล่งเรียนรู้และฝึกปฏิบัติการพยาบาล</h3>
+              <p>เปิดพื้นที่ศูนย์ฝึกทักษะและห้องปฏิบัติการพยาบาลเสมือนจริง เพื่อการเรียนรู้ ศึกษาดูงาน และแนะแนวอาชีพ</p>
+              <ul class="card-highlights">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>เยี่ยมชมห้องปฏิบัติการพยาบาลเสมือนจริง (Simulation Lab)</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>กิจกรรมเปิดบ้านและฝึกทักษะพื้นฐานสำหรับนักเรียน</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>บริการสื่อและทรัพยากรการเรียนรู้ทางการพยาบาล</span>
+                </li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ghost" data-service-detail="3">ดูรายละเอียด</button>
+              <button type="button" class="btn btn-secondary" data-open-contact="บริการแหล่งเรียนรู้และฝึกปฏิบัติการพยาบาล">ติดต่อสอบถาม</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ส่วนติดต่อคณะพยาบาลศาสตร์ -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div>
+            <span class="section-tag">CONTACT US</span>
+            <h2 style="margin: 0 0 0.5rem; color: var(--primary-dark); font-size: clamp(1.4rem, 2.5vw, 1.9rem);">
+              ช่องทางติดต่อคณะพยาบาลศาสตร์
+            </h2>
+            <p style="margin: 0; color: var(--text-muted);">
+              สอบถามรายละเอียดโครงการบริการวิชาการ ขอความอนุเคราะห์วิทยากร หรือติดต่อประสานงานกับคณะได้ตามช่องทางด้านล่าง
+            </p>
+
+            <div class="contact-info-list">
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div class="contact-item-body">
+                  <div class="contact-item-label">ที่อยู่คณะพยาบาลศาสตร์ (พื้นที่ในเมือง)</div>
+                  <div class="contact-item-value">62/1 ถนนเกษตรสมบูรณ์ ตำบลกาฬสินธุ์ อำเภอเมือง จังหวัดกาฬสินธุ์ 46000</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                <div class="contact-item-body">
+                  <div class="contact-item-label">โทรศัพท์</div>
+                  <div class="contact-item-value">043-811128, 086-4584360</div>
+                </div>
+                <button type="button" class="copy-btn" data-copy="043-811128">คัดลอก</button>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                </div>
+                <div class="contact-item-body">
+                  <div class="contact-item-label">อีเมล</div>
+                  <div class="contact-item-value">ksufon@ksu.ac.th</div>
+                </div>
+                <button type="button" class="copy-btn" data-copy="ksufon@ksu.ac.th">คัดลอก</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-cta-box">
+            <h3>ต้องการติดต่อสอบถามหรือขอรับบริการ?</h3>
+            <p>
+              กดปุ่มด้านล่างเพื่อกรอกข้อมูลบริการที่สนใจ หรือโทรติดต่อเจ้าหน้าที่ในวันและเวลาราชการ (จันทร์–ศุกร์ 08.30–16.30 น.)
+            </p>
+            <div class="contact-cta-actions">
+              <button type="button" class="btn btn-primary" data-open-contact="">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                ส่งข้อความติดต่อสอบถาม
+              </button>
+              <a href="tel:043811128" class="btn btn-outline">
+                โทร 043-811128
+              </a>
+              <a href="https://fon.ksu.ac.th/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                เว็บไซต์คณะพยาบาลศาสตร์ (fon.ksu.ac.th)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ส่วนท้าย -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© คณะพยาบาลศาสตร์ มหาวิทยาลัยกาฬสินธุ์ — งานบริการวิชาการและบริการชุมชน</div>
+      <div class="footer-links">
+        <a href="#top">กลับขึ้นด้านบน</a>
+        <a href="#services">รายการบริการ</a>
+        <a href="https://fon.ksu.ac.th/" target="_blank" rel="noopener noreferrer">เว็บไซต์ทางการ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- หน้าต่างรายละเอียดบริการ -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="detailTitle">รายละเอียดบริการ</h3>
+        <button type="button" class="modal-close" data-close-modal="detailModal" aria-label="ปิดหน้าต่าง">&times;</button>
+      </div>
+      <p id="detailDesc" style="margin: 0 0 1rem; color: var(--text-muted);"></p>
+      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin-bottom: 1.25rem;">
+        <strong style="display: block; margin-bottom: 0.5rem; color: var(--primary-dark);">ขอบเขตการให้บริการ</strong>
+        <ul id="detailList" class="card-highlights"></ul>
+      </div>
+      <p id="detailAudience" style="margin: 0 0 1.25rem; font-size: 0.92rem; color: var(--text);"></p>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" data-close-modal="detailModal">ปิด</button>
+        <button type="button" class="btn btn-primary" id="detailContactBtn">ติดต่อขอรับบริการนี้</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- หน้าต่างแบบฟอร์มติดต่อ -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="contactTitle">ติดต่อสอบถามงานบริการ</h3>
+        <button type="button" class="modal-close" data-close-modal="contactModal" aria-label="ปิดหน้าต่าง">&times;</button>
+      </div>
+
+      <form id="contactForm" class="form-grid">
+        <div class="form-field">
+          <label for="senderName">ชื่อ - นามสกุล / ชื่อหน่วยงาน *</label>
+          <input type="text" id="senderName" name="senderName" placeholder="เช่น คุณสมใจ ใจดี หรือ โรงเรียน..." required />
+        </div>
+
+        <div class="form-field">
+          <label for="senderContact">เบอร์โทรศัพท์ หรือ อีเมลติดต่อกลับ *</label>
+          <input type="text" id="senderContact" name="senderContact" placeholder="เช่น 08x-xxx-xxxx หรือ name@example.com" required />
+        </div>
+
+        <div class="form-field">
+          <label for="serviceSelect">งานบริการที่ต้องการติดต่อ</label>
+          <select id="serviceSelect" name="serviceSelect">
+            <option value="สอบถามทั่วไป">สอบถามข้อมูลงานบริการทั่วไป</option>
+            <option value="บริการวิชาการและอบรมทางการพยาบาล">1. บริการวิชาการและอบรมทางการพยาบาล</option>
+            <option value="ศูนย์สร้างเสริมสุขภาพและให้คำปรึกษา">2. ศูนย์สร้างเสริมสุขภาพและให้คำปรึกษา</option>
+            <option value="บริการคัดกรองและดูแลสุขภาพชุมชน">3. บริการคัดกรองและดูแลสุขภาพชุมชน</option>
+            <option value="บริการแหล่งเรียนรู้และฝึกปฏิบัติการพยาบาล">4. บริการแหล่งเรียนรู้และฝึกปฏิบัติการพยาบาล</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="senderMessage">รายละเอียดเพิ่มเติม *</label>
+          <textarea id="senderMessage" name="senderMessage" rows="3" placeholder="ระบุวันเวลา จำนวนผู้เข้าร่วม หรือเรื่องที่ต้องการสอบถาม" required></textarea>
+        </div>
+
+        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">บันทึกข้อมูลการติดต่อ</button>
+          <button type="button" class="btn btn-secondary" id="mailtoBtn">ส่งผ่านแอปอีเมล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- แจ้งเตือนสั้น -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const serviceDetails = [
+        {
+          title: "บริการวิชาการและอบรมทางการพยาบาล",
+          desc: "มุ่งเน้นการถ่ายทอดองค์ความรู้และทักษะปฏิบัติที่ถูกต้องตามหลักวิชาการพยาบาล โดยทีมคณาจารย์ผู้เชี่ยวชาญ",
+          items: [
+            "หลักสูตรการปฐมพยาบาลเบื้องต้นและการช่วยฟื้นคืนชีพ (Basic Life Support / CPR)",
+            "อบรมฟื้นฟูความรู้สำหรับพยาบาลวิชาชีพและบุคลากรสาธารณสุข",
+            "อบรมทักษะการดูแลผู้สูงอายุ ผู้ป่วยติดเตียง และผู้ป่วยเรื้อรังแก่ผู้ดูแลและครอบครัว"
+          ],
+          audience: "กลุ่มเป้าหมาย: หน่วยงานภาครัฐ เอกชน สถานศึกษา อสม. บุคลากรสุขภาพ และประชาชนทั่วไป"
+        },
+        {
+          title: "ศูนย์สร้างเสริมสุขภาพและให้คำปรึกษา",
+          desc: "ให้บริการคำปรึกษาและวางแผนดูแลสุขภาพเฉพาะบุคคลและครอบครัว เพื่อลดความเสี่ยงการเจ็บป่วยและเพิ่มคุณภาพชีวิต",
+          items: [
+            "ให้คำปรึกษาการปรับพฤติกรรมสุขภาพ โภชนาการ และการออกกำลังกายที่เหมาะสม",
+            "คำแนะนำด้านสุขภาพมารดาและทารก การเลี้ยงลูกด้วยนมแม่ และพัฒนาการเด็ก",
+            "การประเมินและให้คำปรึกษาด้านการจัดการความเครียดและสุขภาพจิตเบื้องต้น"
+          ],
+          audience: "กลุ่มเป้าหมาย: นักศึกษา บุคลากร และประชาชนในชุมชนที่ต้องการคำปรึกษาด้านสุขภาพ"
+        },
+        {
+          title: "บริการคัดกรองและดูแลสุขภาพชุมชน",
+          desc: "บริการเชิงรุกในพื้นที่จังหวัดกาฬสินธุ์และใกล้เคียง ร่วมกับโรงพยาบาลส่งเสริมสุขภาพตำบลและองค์กรปกครองส่วนท้องถิ่น",
+          items: [
+            "ออกหน่วยคัดกรองความเสี่ยงโรคความดันโลหิตสูง เบาหวาน และภาวะเมตาบอลิก",
+            "จัดกิจกรรมรณรงค์ให้ความรู้ด้านสุขอนามัย การป้องกันโรค และการใช้ยาอย่างสมเหตุผล",
+            "ให้คำแนะนำการดูแลสุขภาพต่อเนื่องที่บ้านร่วมกับเครือข่ายสุขภาพชุมชน"
+          ],
+          audience: "กลุ่มเป้าหมาย: ชุมชน หมู่บ้าน สถานศึกษา และหน่วยงานในพื้นที่จังหวัดกาฬสินธุ์"
+        },
+        {
+          title: "บริการแหล่งเรียนรู้และฝึกปฏิบัติการพยาบาล",
+          desc: "เปิดโอกาสให้นักเรียน นักศึกษา และคณะศึกษาดูงานได้สัมผัสบรรยากาศการเรียนการสอนและอุปกรณ์ฝึกทักษะทางการพยาบาล",
+          items: [
+            "ศึกษาดูงานห้องปฏิบัติการพยาบาลเสมือนจริง (Nursing Simulation Laboratory)",
+            "กิจกรรมแนะแนวการศึกษาต่อและเวิร์กชอปทักษะพื้นฐานทางการพยาบาลสำหรับนักเรียน",
+            "แลกเปลี่ยนเรียนรู้การจัดการเรียนการสอนและสื่อฝึกปฏิบัติทางการพยาบาล"
+          ],
+          audience: "กลุ่มเป้าหมาย: นักเรียนระดับมัธยมศึกษา สถาบันการศึกษา และคณะศึกษาดูงาน"
+        }
+      ];
+
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const detailModal = document.getElementById("detailModal");
+      const contactModal = document.getElementById("contactModal");
+      const serviceSelect = document.getElementById("serviceSelect");
+      const contactForm = document.getElementById("contactForm");
+      const formStatus = document.getElementById("formStatus");
+      const mailtoBtn = document.getElementById("mailtoBtn");
+      const toast = document.getElementById("toast");
+
+      let activeServiceForDetail = "";
+      let toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2600);
+      }
+
+      function openModal(modal) {
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(modal) {
+        modal.classList.remove("open");
+        if (!detailModal.classList.contains("open") && !contactModal.classList.contains("open")) {
+          document.body.style.overflow = "";
+        }
+      }
+
+      // เมนูมือถือ
+      menuToggle.addEventListener("click", function () {
+        const isOpen = mobileDrawer.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileDrawer.querySelectorAll("a, button").forEach(function (item) {
+        item.addEventListener("click", function () {
+          mobileDrawer.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // เปิดหน้ารายละเอียดบริการ
+      document.querySelectorAll("[data-service-detail]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const index = Number(btn.getAttribute("data-service-detail"));
+          const info = serviceDetails[index];
+          if (!info) return;
+
+          activeServiceForDetail = info.title;
+          document.getElementById("detailTitle").textContent = info.title;
+          document.getElementById("detailDesc").textContent = info.desc;
+          document.getElementById("detailAudience").textContent = info.audience;
+
+          const listEl = document.getElementById("detailList");
+          listEl.innerHTML = "";
+          info.items.forEach(function (text) {
+            const li = document.createElement("li");
+            li.innerHTML =
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' +
+              "<span></span>";
+            li.querySelector("span").textContent = text;
+            listEl.appendChild(li);
+          });
+
+          openModal(detailModal);
+        });
+      });
+
+      document.getElementById("detailContactBtn").addEventListener("click", function () {
+        closeModal(detailModal);
+        openContactModal(activeServiceForDetail);
+      });
+
+      function openContactModal(serviceName) {
+        formStatus.classList.remove("show");
+        formStatus.textContent = "";
+        if (serviceName) {
+          serviceSelect.value = serviceName;
+        } else {
+          serviceSelect.value = "สอบถามทั่วไป";
+        }
+        openModal(contactModal);
+      }
+
+      document.querySelectorAll("[data-open-contact]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const serviceName = btn.getAttribute("data-open-contact");
+          openContactModal(serviceName);
+        });
+      });
+
+      document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const id = btn.getAttribute("data-close-modal");
+          closeModal(document.getElementById(id));
+        });
+      });
+
+      [detailModal, contactModal].forEach(function (modal) {
+        modal.addEventListener("click", function (event) {
+          if (event.target === modal) {
+            closeModal(modal);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeModal(detailModal);
+          closeModal(contactModal);
+        }
+      });
+
+      // คัดลอกเบอร์โทร / อีเมล
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const value = btn.getAttribute("data-copy");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(value).then(function () {
+              showToast("คัดลอก \"" + value + "\" เรียบร้อยแล้ว");
+            }).catch(function () {
+              showToast("ข้อมูลสำหรับคัดลอก: " + value);
+            });
+          } else {
+            showToast("ข้อมูลสำหรับคัดลอก: " + value);
+          }
+        });
+      });
+
+      // ส่งฟอร์มจำลองในหน้าเว็บ
+      contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = document.getElementById("senderName").value.trim();
+        const contact = document.getElementById("senderContact").value.trim();
+        const service = serviceSelect.value;
+
+        formStatus.textContent =
+          "บันทึกข้อความของ \"" + name + "\" เรื่อง \"" + service +
+          "\" เรียบร้อยแล้ว (หากต้องการส่งอีเมลถึงคณะโดยตรง สามารถกดปุ่ม \"ส่งผ่านแอปอีเมล\" หรือโทร 043-811128)";
+        formStatus.classList.add("show");
+        showToast("บันทึกข้อมูลเรียบร้อยแล้ว");
+      });
+
+      // เปิดแอปอีเมลพร้อมข้อความที่กรอกไว้
+      mailtoBtn.addEventListener("click", function () {
+        const name = document.getElementById("senderName").value.trim() || "ผู้ติดต่อ";
+        const contact = document.getElementById("senderContact").value.trim() || "-";
+        const service = serviceSelect.value;
+        const message = document.getElementById("senderMessage").value.trim() || "ขอสอบถามรายละเอียดเพิ่มเติม";
+
+        const subject = encodeURIComponent("[สอบถามงานบริการ] " + service);
+        const body = encodeURIComponent(
+          "เรียน คณะพยาบาลศาสตร์ มหาวิทยาลัยกาฬสินธุ์\n\n" +
+          "ชื่อผู้ติดต่อ/หน่วยงาน: " + name + "\n" +
+          "ช่องทางติดต่อกลับ: " + contact + "\n" +
+          "เรื่องที่ติดต่อ: " + service + "\n" +
+          "รายละเอียด: " + message + "\n"
+        );
+
+        window.location.href = "mailto:ksufon@ksu.ac.th?subject=" + subject + "&body=" + body;
+      });
+    })();
+  </script>
+</body>
+</html>
